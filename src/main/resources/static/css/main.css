@@ -1,0 +1,198 @@
+body {
+    background-color: #000;
+    color: #fff; /* Белый текст */
+    font-family: 'Arial Black', sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    box-sizing: border-box;
+    background-image:
+            radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 20%),
+            radial-gradient(circle at 90% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 20%);
+}
+
+.header {
+    text-align: center;
+    padding: 20px;
+    border-bottom: 1px solid #555;
+    box-shadow: 0 0 15px #fff;
+    background: linear-gradient(to bottom, #111, #000);
+}
+
+h1 {
+    font-size: 3em;
+    text-shadow: 0 0 10px #fff, 0 0 20px #fff; /* Белые тени */
+    letter-spacing: 5px;
+    margin: 0;
+    animation: pulse 2s infinite alternate;
+}
+
+.subtitle {
+    color: #ccc;
+    font-style: italic;
+    text-shadow: 0 0 5px #fff;
+}
+
+.countdown-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px;
+}
+
+.person {
+    display: flex;
+    align-items: center;
+    width: 80%;
+    padding: 15px;
+    margin: 10px 0;
+    background-color: rgba(40, 40, 40, 0.7);
+    border: 1px solid #666;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.person:hover {
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+    transform: translateY(-3px);
+}
+
+.person::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transform: translateX(-100%);
+}
+
+.person:hover::before {
+    animation: shine 1.5s infinite;
+}
+
+.avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff;
+    margin-right: 20px;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.person-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.name {
+    font-size: 1.8em;
+    text-shadow: 0 0 5px #fff;
+    margin-bottom: 5px;
+}
+
+.countdown {
+    font-size: 1.5em;
+    font-family: 'Courier New', monospace;
+    color: #fff;
+    text-shadow: 0 0 10px #fff;
+}
+
+.expired {
+    color: #fff;
+    animation: blink 1s infinite;
+}
+
+.footer {
+    text-align: center;
+    padding: 20px;
+    color: #aaa;
+    font-size: 0.8em;
+    border-top: 1px solid #555;
+    margin-top: 30px;
+}
+
+.form-container {
+    background: rgba(40,40,40,0.85);
+    padding: 30px 30px 20px 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px #fff3;
+    width: 350px;
+    margin: 30px auto 30px auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.form-group {
+    width: 100%;
+    margin-bottom: 18px;
+}
+
+.form-input {
+    width: 100%;
+    padding: 10px 15px;
+    border-radius: 5px;
+    border: 1px solid #666;
+    background: #222;
+    color: #fff;
+    font-size: 1.1em;
+    outline: none;
+    margin-top: 3px;
+    box-sizing: border-box;
+}
+
+.form-input[type="file"] {
+    padding: 5px 0;
+    background: transparent;
+    color: #ccc;
+}
+
+.form-btn {
+    background: linear-gradient(90deg, #222, #444);
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 12px 30px;
+    font-size: 1.1em;
+    font-family: 'Arial Black', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 0 10px #fff4;
+    transition: background 0.2s, box-shadow 0.2s;
+}
+
+.form-btn:hover {
+    background: linear-gradient(90deg, #333, #666);
+    box-shadow: 0 0 20px #fff7;
+}
+
+.admin-title {
+    color: white;
+    text-align: center;
+    margin-top: 30px;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+    font-size: 2.5em;
+    text-shadow: 0 0 10px #fff, 0 0 20px #fff;
+}
+
+@keyframes pulse {
+    from { text-shadow: 0 0 10px #fff, 0 0 20px #fff; }
+    to { text-shadow: 0 0 15px #fff, 0 0 30px #fff, 0 0 40px #fff; }
+}
+
+@keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0.3; }
+    100% { opacity: 1; }
+}
+
+@keyframes shine {
+    100% { transform: translateX(100%); }
+}

@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: SHTV-Application
+  profiles:
+    active: dev
+  config:
+    import: application-prod.yml
+  r2dbc:
+    url: r2dbc:postgresql://localhost:5432/postgres
+    username: postgres
+    password: password
+  flyway:
+    url: jdbc:postgresql://localhost:5432/postgres
+    user: postgres
+    password: password
+    enabled: true
+  servlet:
+    multipart:
+      max-file-size: 10MB

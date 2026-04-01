@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" >
+    <title>Страница Админа</title>
+    <link rel="stylesheet" href="../../static/css/main.css" th:href="@{/css/main.css}">
+</head>
+<body>
+<h1 class="admin-title">Страница Админа</h1>
+<form class="form-container" th:action="@{/admin/create}" method="post" enctype="multipart/form-data" th:object="${player}">
+    <div class="form-group">
+        <input class="form-input" type="text" th:field="*{name}" placeholder="Имя игрока" required />
+    </div>
+    <div class="form-group">
+        <input class="form-input" type="datetime-local" th:field="*{expirationDate}" required />
+    </div>
+    <div class="form-group">
+        <input class="form-input" type="number" th:field="*{squad}" placeholder="Номер отряда" required />
+    </div>
+    <div class="form-group">
+        <input class="form-input" type="file" name="imageFile" />
+    </div>
+    <button class="form-btn" type="submit">Сохранить</button>
+</form>
+
+<form class="form-container" th:action="@{/admin/delete}" th:object="${deleteUserRequest}" th:method="post" onsubmit="return confirm('Удалить игрока?');">
+    <input type="hidden" name="_method" value="delete"/>
+    <div class="form-group">
+        <input class=" form-input" type="number" th:field="*{userId}" placeholder="ID игрока для удаления" min="1" required />
+    </div>
+    <div th:if="${param.error}" >
+        <h3 style="color: red" th:text="${param.error}">Ошибка 404</h3>
+    </div>
+    <button class="form-btn" type="submit">Удалить игрока</button>
+</form>
+
+<form class="form-container" th:action="@{/admin/extend-expiration}" method="post" th:object="${extendPlayerExpirationRequest}" >
+    <div class="form-group">
+        <input class="form-input" type="number" th:field="*{userId}" placeholder="ID игрока для обновления" min="1" required />
+    </div>
+
+    <div class="form-group">
+        <input class="form-input" type="datetime-local" th:field="*{newExpirationDate}" placeholder="Новая дата окончания" required />
+    </div>
+    <div th:if="${param.error}" >
+        <h3 style="color: red" th:text="${param.error}">Ошибка 404</h3>
+    </div>
+    <button class="form-btn" type="submit">Обновить дату</button>
+</form>
+
+<form class="form-container" th:action="@{/admin/assign-squad}" method="post" th:object="${assignSquadRequest}">
+    <div class="form-group">
+        <input class="form-input" type="number" th:field="*{userId}" placeholder="ID игрока" min="1" required />
+    </div>
+    <div class="form-group">
+        <input class="form-input" type="number" th:field="*{squad}" placeholder="Номер отряда" required />
+    </div>
+    <div th:if="${param.error}" >
+        <h3 style="color: red" th:text="${param.error}">Ошибка 404</h3>
+    </div>
+    <button class="form-btn" type="submit">Назначить отряд</button>
+</form>
+
+<div class="countdown-container" id="countdowns">
+    <div th:each="player : ${players}" class="person"
+         th:attr="data-expiration=${player.expirationDate}">
+        <img class="avatar" th:src="@{|/api/v1/images/player/${player.getId()}|}" th:alt="${player.name}" />
+        <div class="person-info">
+            <div class="name" th:text="${player.name}"></div>
+            <p th:text="${player.id}"></p>
+            <div class="countdown">Загрузка...</div>
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+    Система наблюдения активирована | Последнее обновление: <span id="update-time"></span>
+</div>
+
+<script>
+    function updateCountdowns() {
+        const now = new Date();
+        document.getElementById('update-time').textContent = now.toLocaleString();
+
+        document.querySelectorAll('.person').forEach(personDiv => {
+            const endDateStr = personDiv.getAttribute('data-expiration');
+            const countdownDiv = personDiv.querySelector('.countdown');
+
+            if (!endDateStr || !countdownDiv) return;
+
+            const endDate = new Date(endDateStr);
+            const diff = endDate - now;
+
+            if (diff <= 0) {
+                countdownDiv.textContent = "00:00:00";
+                countdownDiv.classList.add("expired");
+            } else {
+                const hours = Math.floor(diff / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                countdownDiv.textContent = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+                countdownDiv.classList.remove("expired");
+            }
+        });
+    }
+
+    updateCountdowns();
+    setInterval(updateCountdowns, 1000);
+</script>
+<form th:action="@{/logout}" th:method="POST">
+    <input type="submit" value="Выйти" />
+</form>
+</body>
+</html>

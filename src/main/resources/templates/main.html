@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Главная Страница</title>
+    <link rel="stylesheet" href="../../static/css/main.css" th:href="@{/css/main.css}">
+</head>
+<body>
+<div class="header">
+    <h1>ПОСЛЕДНИЙ ОТСЧЁТ</h1>
+    <p class="subtitle">Время каждого истекает...</p>
+</div>
+
+
+<div class="countdown-container" id="countdowns">
+    <h1>Третий отряд:</h1>
+    <div th:each="player : ${thirdSquad}" class="person"
+         th:attr="data-expiration=${player.expirationDate}">
+        <img class="avatar" th:src="@{|/api/v1/images/player/${player.getId()}|}" th:alt="${player.name}" />
+        <div class="person-info">
+            <div class="name" th:text="${player.name}"></div>
+            <div class="countdown">Загрузка...</div>
+        </div>
+    </div>
+</div>
+
+<div class="countdown-container" >
+    <h1>Второй отряд:</h1>
+    <div th:each="player : ${secondSquad}" class="person"
+         th:attr="data-expiration=${player.expirationDate}">
+        <img class="avatar" th:src="@{|/api/v1/images/player/${player.getId()}|}" th:alt="${player.name}" />
+        <div class="person-info">
+            <div class="name" th:text="${player.name}"></div>
+            <div class="countdown">Загрузка...</div>
+        </div>
+    </div>
+</div>
+
+<div class="countdown-container" >
+    <h1>Первый отряд:</h1>
+    <div th:each="player : ${firstSquad}" class="person"
+         th:attr="data-expiration=${player.expirationDate}">
+        <img class="avatar" th:src="@{|/api/v1/images/player/${player.getId()}|}" th:alt="${player.name}" />
+        <div class="person-info">
+            <div class="name" th:text="${player.name}"></div>
+            <div class="countdown">Загрузка...</div>
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+    Система наблюдения | Последнее обновление: <span id="update-time"></span>
+</div>
+
+<script>
+    function updateCountdowns() {
+        const now = new Date();
+        document.getElementById('update-time').textContent = now.toLocaleString();
+
+        document.querySelectorAll('.person').forEach(personDiv => {
+            const endDateStr = personDiv.getAttribute('data-expiration');
+            const countdownDiv = personDiv.querySelector('.countdown');
+
+            if (!endDateStr || !countdownDiv) return;
+
+            const endDate = new Date(endDateStr);
+            const diff = endDate - now;
+
+            if (diff <= 0) {
+                countdownDiv.textContent = "00:00:00";
+                countdownDiv.classList.add("expired");
+            } else {
+                const hours = Math.floor(diff / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                countdownDiv.textContent = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+                countdownDiv.classList.remove("expired");
+            }
+        });
+    }
+
+    updateCountdowns();
+    setInterval(updateCountdowns, 1000);
+</script>
+</body>
+</html>

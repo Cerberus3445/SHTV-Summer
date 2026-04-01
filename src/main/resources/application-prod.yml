@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: SHTV-Application
+  config:
+    activate:
+      on-profile: prod
+  r2dbc:
+    url: r2dbc:postgresql://localhost:5432/postgres
+    username: postgres
+    password: password
+  servlet:
+    multipart:
+      max-file-size: 10MB
